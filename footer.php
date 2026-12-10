@@ -64,7 +64,7 @@ $email      = tb_mod( 'tb_contact_email', 'hola@tiendablossom.com' );
 <?php if ( $whatsapp ) : ?>
     <a class="whatsapp-pill" href="https://wa.me/<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
         <span class="wa-dot" aria-hidden="true">💬</span>
-        <span><?php echo esc_html( tb_t( 'Escríbenos por WhatsApp', 'WhatsApp us' ) ); ?></span>
+        <span class="wa-label"><?php echo esc_html( tb_t( 'WhatsApp', 'WhatsApp us' ) ); ?></span>
     </a>
 <?php endif; ?>
 

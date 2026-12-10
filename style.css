@@ -5,7 +5,7 @@ GitHub Theme URI: https://github.com/Gullraiz/tiendablossom-theme
 Primary Branch: main
 Author: Gullraiz
 Description: Luxury editorial WordPress & WooCommerce boutique theme for Tienda Blossom. Designed around the Currant Aubergine, Muted Lilac, Honey Amber Gold, Pale Ecru & Obsidian Charcoal brand system. SEO-optimized, bilingual, 100% Customizer editable.
-Version: 3.1.0
+Version: 3.1.1
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -2068,5 +2068,132 @@ img {
 
   .mobile-menu-toggle {
     display: inline-flex;
+  }
+}
+
+
+/* ==========================================================================
+   v3.1.1 — Mobile-First Polish: Zero Horizontal Overflow, Compact Header, Sleek Mobile WhatsApp
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  /* Compact Announcement Bar on Mobile */
+  .announcement-bar {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    padding: 0.42rem 0;
+  }
+
+  .announcement-right .dot-sep,
+  .announcement-right .live-chat-link {
+    display: none;
+  }
+
+  /* Fit Logo + Bag + Hamburger Cleanly Inside 320px-430px */
+  .header-inner {
+    padding: 0.72rem 0;
+    gap: 0.5rem;
+  }
+
+  .site-brand {
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .brand-emblem svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .brand-wordmark--cursive {
+    font-size: clamp(1.38rem, 5.2vw, 1.75rem) !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .bag-pill {
+    padding: 0.44rem 0.78rem;
+    font-size: 0.74rem;
+    gap: 0.3rem;
+  }
+
+  .mobile-menu-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+  }
+
+  /* Hero Mobile Proportions (No Overflow, Clean Button Spacing) */
+  .hero-slider {
+    height: clamp(480px, 76vh, 640px);
+  }
+
+  .hero-slide__content {
+    padding: 1.5rem 1rem 3.25rem;
+  }
+
+  .hero-display {
+    font-size: clamp(2.35rem, 10.5vw, 3.4rem);
+    letter-spacing: 0.09em;
+  }
+
+  .script-rule {
+    width: 28px;
+  }
+
+  .hero-script {
+    font-size: clamp(1.9rem, 7.5vw, 2.75rem);
+  }
+
+  .hero-sub {
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.65rem;
+  }
+
+  .hero-cta-row {
+    gap: 0.7rem;
+  }
+
+  .btn-ecru,
+  .btn-glass,
+  .btn-aubergine,
+  .blossom-btn {
+    padding: 0.82rem 1.6rem;
+    font-size: 0.88rem;
+  }
+
+  /* Compact Circular WhatsApp Button on Mobile (never covers Hero CTAs) */
+  .whatsapp-pill {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 999px;
+  }
+
+  .whatsapp-pill .wa-label {
+    display: none;
+  }
+
+  .whatsapp-pill .wa-dot {
+    font-size: 1.25rem;
+    line-height: 1;
   }
 }
