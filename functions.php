@@ -7,6 +7,37 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * Determine active language ('es' or 'en') via ?lang= query param or cookie.
+ */
+function tiendablossom_init_language() {
+    if ( isset( $_GET['lang'] ) ) {
+        $lang = strtolower( sanitize_text_field( wp_unslash( $_GET['lang'] ) ) );
+        if ( in_array( $lang, array( 'es', 'en' ), true ) ) {
+            setcookie( 'tb_lang', $lang, time() + ( 30 * DAY_IN_SECONDS ), COOKIEPATH ?: '/' );
+            $_COOKIE['tb_lang'] = $lang;
+        }
+    }
+}
+add_action( 'init', 'tiendablossom_init_language' );
+
+function tiendablossom_get_lang() {
+    if ( isset( $_GET['lang'] ) ) {
+        $lang = strtolower( sanitize_text_field( wp_unslash( $_GET['lang'] ) ) );
+        if ( in_array( $lang, array( 'es', 'en' ), true ) ) {
+            return $lang;
+        }
+    }
+    if ( isset( $_COOKIE['tb_lang'] ) && in_array( $_COOKIE['tb_lang'], array( 'es', 'en' ), true ) ) {
+        return $_COOKIE['tb_lang'];
+    }
+    return 'es';
+}
+
+function tb_t( $es, $en ) {
+    return tiendablossom_get_lang() === 'en' ? $en : $es;
+}
+
 function tiendablossom_setup() {
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
@@ -43,7 +74,7 @@ function tiendablossom_scripts() {
         'tiendablossom-style',
         get_stylesheet_uri(),
         array( 'tiendablossom-fonts' ),
-        wp_get_theme()->get( 'Version' )
+        '1.1.0'
     );
 }
 add_action( 'wp_enqueue_scripts', 'tiendablossom_scripts' );
