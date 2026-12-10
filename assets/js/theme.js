@@ -1,5 +1,50 @@
 (function () {
-  /* 1. Mobile Navigation Drawer */
+  /* 1. Animated Luxury Hero Slider */
+  const slider = document.querySelector('[data-hero-slider]');
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
+    const prevBtn = slider.querySelector('[data-hero-prev]');
+    const nextBtn = slider.querySelector('[data-hero-next]');
+    let current = 0;
+    let timer = null;
+
+    const goTo = (index) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      timer = setInterval(() => goTo(current + 1), 6500);
+    };
+
+    const stopAuto = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); startAuto(); }));
+
+    slider.addEventListener('mouseenter', stopAuto);
+    slider.addEventListener('mouseleave', startAuto);
+
+    let touchStartX = 0;
+    slider.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        goTo(diff > 0 ? current - 1 : current + 1);
+        startAuto();
+      }
+    }, { passive: true });
+
+    startAuto();
+  }
+
+  /* 2. Mobile Navigation Drawer */
   const toggleBtn = document.querySelector('.mobile-menu-toggle');
   const mobileDrawer = document.querySelector('.mobile-nav-drawer');
 
@@ -23,7 +68,7 @@
     });
   }
 
-  /* 2. Smooth Scroll-Reveal Animations (respects prefers-reduced-motion) */
+  /* 3. Smooth Scroll-Reveal Animations */
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -35,14 +80,14 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-revealed'));
   }
 
-  /* 3. Single Product Page Interactive Gallery & Lightbox */
+  /* 4. Single Product Page Interactive Gallery & Lightbox */
   const mainImg = document.getElementById('pdp-main-image');
   const thumbs = document.querySelectorAll('.pdp-thumb');
   const lightbox = document.getElementById('pdp-lightbox');
@@ -92,7 +137,7 @@
     });
   }
 
-  /* 4. Quantity Stepper Buttons (- / +) on Product Page */
+  /* 5. Quantity Stepper Buttons (- / +) on Product Page */
   document.querySelectorAll('.pdp-buy-form .quantity').forEach((qtyWrap) => {
     const input = qtyWrap.querySelector('input.qty');
     if (!input || qtyWrap.querySelector('.qty-step')) return;
@@ -125,7 +170,7 @@
     plus.addEventListener('click', () => stepVal(1));
   });
 
-  /* 5. Sticky Mobile Add-to-Cart Bar */
+  /* 6. Sticky Mobile Add-to-Cart Bar */
   const buyForm = document.getElementById('pdp-buy-form');
   const stickyBar = document.getElementById('pdp-sticky-bar');
   if (buyForm && stickyBar && 'IntersectionObserver' in window) {

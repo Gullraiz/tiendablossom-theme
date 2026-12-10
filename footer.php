@@ -10,18 +10,22 @@ $email      = tb_mod( 'tb_contact_email', 'hola@tiendablossom.com' );
     <div class="container">
         <div class="footer-grid">
             <div class="footer-col">
-                <div class="footer-brand">BLOSSOM</div>
+                <div class="footer-brand">
+                    <span class="footer-emblem" aria-hidden="true">✦</span>
+                    TIENDA BLOSSOM
+                </div>
+                <p class="footer-script"><?php echo esc_html( tb_t( 'en plena floración', 'in full bloom' ) ); ?></p>
                 <p class="footer-tagline">
-                    <?php echo esc_html( tb_t( 'Perfumes, Modas, Joyería y Accesorios. Todo lo que amas en un solo lugar.', 'Perfumes, Fashion, Jewelry & Accessories. Everything you love in one place.' ) ); ?>
+                    <?php echo esc_html( tb_t( 'Joyería Fina, Moda Femenina y Fragancias Exclusivas.', 'Fine Jewelry, Silk & Linen Apparel, and Signature Fragrances.' ) ); ?>
                 </p>
             </div>
 
             <div class="footer-col">
                 <h4><?php echo esc_html( tb_t( 'Colecciones', 'Collections' ) ); ?></h4>
                 <ul class="footer-links">
-                    <li><a href="<?php echo esc_url( tb_get_category_url( 'joyeria-y-accesorios', 'Joyería y Accesorios' ) ); ?>"><?php echo esc_html( tb_t( 'Joyería y Accesorios', 'Jewelry & Accessories' ) ); ?></a></li>
-                    <li><a href="<?php echo esc_url( tb_get_category_url( 'viste-con-actitud', 'Viste con Actitud' ) ); ?>"><?php echo esc_html( tb_t( 'Viste con Actitud', 'Dress with Attitude' ) ); ?></a></li>
-                    <li><a href="<?php echo esc_url( tb_get_category_url( 'cuidado-corporal-y-fragancias', 'Cuidado Corporal y Fragancias' ) ); ?>"><?php echo esc_html( tb_t( 'Cuidado Corporal y Fragancias', 'Body Care & Fragrances' ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( tb_get_category_url( 'joyeria-y-accesorios', 'Joyería y Accesorios' ) ); ?>"><?php echo esc_html( tb_t( 'Joyería Fina', 'Fine Jewelry' ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( tb_get_category_url( 'viste-con-actitud', 'Viste con Actitud' ) ); ?>"><?php echo esc_html( tb_t( 'Moda y Seda', 'Silk & Linen Apparel' ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( tb_get_category_url( 'cuidado-corporal-y-fragancias', 'Cuidado Corporal y Fragancias' ) ); ?>"><?php echo esc_html( tb_t( 'Fragancias Exclusivas', 'Signature Scents' ) ); ?></a></li>
                 </ul>
             </div>
 
@@ -41,7 +45,7 @@ $email      = tb_mod( 'tb_contact_email', 'hola@tiendablossom.com' );
                         <li><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li>
                     <?php endif; ?>
                     <?php if ( class_exists( 'WooCommerce' ) ) : ?>
-                        <li><a href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo esc_html( tb_t( 'Mi Carrito', 'My Cart' ) ); ?></a></li>
+                        <li><a href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo esc_html( tb_t( 'Mi Bolsa', 'My Bag' ) ); ?></a></li>
                         <li><a href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php echo esc_html( tb_t( 'Finalizar Compra (Stripe)', 'Checkout (Stripe)' ) ); ?></a></li>
                     <?php endif; ?>
                 </ul>
@@ -58,8 +62,9 @@ $email      = tb_mod( 'tb_contact_email', 'hola@tiendablossom.com' );
 </footer>
 
 <?php if ( $whatsapp ) : ?>
-    <a class="whatsapp-fab" href="https://wa.me/<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-        WhatsApp
+    <a class="whatsapp-pill" href="https://wa.me/<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
+        <span class="wa-dot" aria-hidden="true">💬</span>
+        <span><?php echo esc_html( tb_t( 'Escríbenos por WhatsApp', 'WhatsApp us' ) ); ?></span>
     </a>
 <?php endif; ?>
 

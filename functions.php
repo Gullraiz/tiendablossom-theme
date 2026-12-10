@@ -86,11 +86,11 @@ function tiendablossom_setup() {
 add_action( 'after_setup_theme', 'tiendablossom_setup' );
 
 function tiendablossom_scripts() {
-    $ver = wp_get_theme()->get( 'Version' ) ?: '2.0.0';
+    $ver = wp_get_theme()->get( 'Version' ) ?: '3.0.0';
 
     wp_enqueue_style(
         'tiendablossom-fonts',
-        'https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Frank+Ruhl+Libre:wght@700;900&family=Inter:wght@400;500;600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
         array(),
         null
     );
