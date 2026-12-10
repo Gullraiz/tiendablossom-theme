@@ -10,7 +10,8 @@
 
 <?php
 $current_lang = tiendablossom_get_lang();
-$shop_url     = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : '#categorias';
+$shop_url     = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/#categorias' );
+$cart_count   = ( class_exists( 'WooCommerce' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
 ?>
 
 <header class="site-header">
@@ -37,7 +38,9 @@ $shop_url     = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) 
                 <ul>
                     <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( tb_t( 'Inicio', 'Home' ) ); ?></a></li>
                     <li><a href="<?php echo esc_url( $shop_url ); ?>"><?php echo esc_html( tb_t( 'Tienda', 'Shop' ) ); ?></a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#categorias' ) ); ?>"><?php echo esc_html( tb_t( 'Categorías', 'Categories' ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( tb_get_category_url( 'joyeria-y-accesorios', 'Joyería y Accesorios' ) ); ?>"><?php echo esc_html( tb_t( 'Joyería', 'Jewelry' ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( tb_get_category_url( 'viste-con-actitud', 'Viste con Actitud' ) ); ?>"><?php echo esc_html( tb_t( 'Moda', 'Fashion' ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( tb_get_category_url( 'cuidado-corporal-y-fragancias', 'Cuidado Corporal y Fragancias' ) ); ?>"><?php echo esc_html( tb_t( 'Fragancias', 'Fragrances' ) ); ?></a></li>
                 </ul>
                 <?php
             }
@@ -53,9 +56,28 @@ $shop_url     = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) 
 
             <?php if ( class_exists( 'WooCommerce' ) ) : ?>
                 <a class="cart-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-                    <?php echo esc_html( tb_t( 'Carrito', 'Cart' ) ); ?> (<?php echo esc_html( WC()->cart ? WC()->cart->get_cart_contents_count() : 0 ); ?>)
+                    <span class="cart-label"><?php echo esc_html( tb_t( 'Carrito', 'Cart' ) ); ?></span>
+                    <span class="cart-count"><?php echo esc_html( $cart_count ); ?></span>
                 </a>
             <?php endif; ?>
+
+            <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-label="<?php echo esc_attr( tb_t( 'Abrir menú', 'Open menu' ) ); ?>">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="mobile-nav-drawer" aria-label="<?php echo esc_attr( tb_t( 'Menú móvil', 'Mobile Menu' ) ); ?>">
+        <div class="container">
+            <ul>
+                <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( tb_t( 'Inicio', 'Home' ) ); ?></a></li>
+                <li><a href="<?php echo esc_url( $shop_url ); ?>"><?php echo esc_html( tb_t( 'Tienda Completa', 'Shop All' ) ); ?></a></li>
+                <li><a href="<?php echo esc_url( tb_get_category_url( 'joyeria-y-accesorios', 'Joyería y Accesorios' ) ); ?>"><?php echo esc_html( tb_t( 'Joyería y Accesorios', 'Jewelry & Accessories' ) ); ?></a></li>
+                <li><a href="<?php echo esc_url( tb_get_category_url( 'viste-con-actitud', 'Viste con Actitud' ) ); ?>"><?php echo esc_html( tb_t( 'Viste con Actitud', 'Dress with Attitude' ) ); ?></a></li>
+                <li><a href="<?php echo esc_url( tb_get_category_url( 'cuidado-corporal-y-fragancias', 'Cuidado Corporal y Fragancias' ) ); ?>"><?php echo esc_html( tb_t( 'Cuidado Corporal y Fragancias', 'Body Care & Fragrances' ) ); ?></a></li>
+            </ul>
         </div>
     </div>
 </header>

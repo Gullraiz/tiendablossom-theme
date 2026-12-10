@@ -1,11 +1,15 @@
 <?php get_header(); ?>
 
 <?php
-$shop_url = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : '#categorias';
+$shop_url       = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : '#categorias';
+$img_base       = get_template_directory_uri() . '/assets/images/';
+$cat_fragrance  = tb_get_category_url( 'cuidado-corporal-y-fragancias', 'Cuidado Corporal y Fragancias' );
+$cat_fashion    = tb_get_category_url( 'viste-con-actitud', 'Viste con Actitud' );
+$cat_jewelry    = tb_get_category_url( 'joyeria-y-accesorios', 'Joyería y Accesorios' );
 ?>
 
 <main>
-    <section class="blossom-hero">
+    <section class="blossom-hero" style="background-image: url('<?php echo esc_url( $img_base . 'hero-banner.jpg' ); ?>');">
         <div class="hero-content">
             <div class="hero-kicker">
                 <?php echo esc_html( tb_t( 'Perfumes, Modas y Accesorios', 'Perfumes, Fashion & Accessories' ) ); ?>
@@ -48,27 +52,42 @@ $shop_url = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : '#
 
             <div class="category-grid">
                 <div class="category-card">
-                    <h3><?php echo esc_html( tb_t( 'Cuidado Corporal y Fragancias', 'Body Care & Fragrances' ) ); ?></h3>
-                    <p><?php echo esc_html( tb_t( 'No solo es una fragancia, es la forma en que quieres que te recuerden.', 'More than a fragrance—it is how you want to be remembered.' ) ); ?></p>
-                    <a href="<?php echo esc_url( $shop_url ); ?>" class="blossom-btn blossom-btn--primary">
-                        <?php echo esc_html( tb_t( 'Explorar productos', 'Explore products' ) ); ?> &rarr;
+                    <a href="<?php echo esc_url( $cat_fragrance ); ?>" class="category-card__media">
+                        <img src="<?php echo esc_url( $img_base . 'cat-fragrance.jpg' ); ?>" alt="<?php echo esc_attr( tb_t( 'Cuidado Corporal y Fragancias', 'Body Care & Fragrances' ) ); ?>" loading="lazy">
                     </a>
+                    <div class="category-card__body">
+                        <h3><?php echo esc_html( tb_t( 'Cuidado Corporal y Fragancias', 'Body Care & Fragrances' ) ); ?></h3>
+                        <p><?php echo esc_html( tb_t( 'No solo es una fragancia, es la forma en que quieres que te recuerden.', 'More than a fragrance—it is how you want to be remembered.' ) ); ?></p>
+                        <a href="<?php echo esc_url( $cat_fragrance ); ?>" class="blossom-btn blossom-btn--primary">
+                            <?php echo esc_html( tb_t( 'Explorar productos', 'Explore products' ) ); ?> &rarr;
+                        </a>
+                    </div>
                 </div>
 
                 <div class="category-card">
-                    <h3><?php echo esc_html( tb_t( 'Viste con Actitud', 'Dress with Attitude' ) ); ?></h3>
-                    <p><?php echo esc_html( tb_t( 'Encuentra piezas que te hagan sentir tan bien como te ves.', 'Find pieces that make you feel as good as you look.' ) ); ?></p>
-                    <a href="<?php echo esc_url( $shop_url ); ?>" class="blossom-btn blossom-btn--primary">
-                        <?php echo esc_html( tb_t( 'Explorar looks', 'Explore looks' ) ); ?> &rarr;
+                    <a href="<?php echo esc_url( $cat_fashion ); ?>" class="category-card__media">
+                        <img src="<?php echo esc_url( $img_base . 'cat-fashion.jpg' ); ?>" alt="<?php echo esc_attr( tb_t( 'Viste con Actitud', 'Dress with Attitude' ) ); ?>" loading="lazy">
                     </a>
+                    <div class="category-card__body">
+                        <h3><?php echo esc_html( tb_t( 'Viste con Actitud', 'Dress with Attitude' ) ); ?></h3>
+                        <p><?php echo esc_html( tb_t( 'Encuentra piezas que te hagan sentir tan bien como te ves.', 'Find pieces that make you feel as good as you look.' ) ); ?></p>
+                        <a href="<?php echo esc_url( $cat_fashion ); ?>" class="blossom-btn blossom-btn--primary">
+                            <?php echo esc_html( tb_t( 'Explorar looks', 'Explore looks' ) ); ?> &rarr;
+                        </a>
+                    </div>
                 </div>
 
                 <div class="category-card">
-                    <h3><?php echo esc_html( tb_t( 'Joyería y Accesorios', 'Jewelry & Accessories' ) ); ?></h3>
-                    <p><?php echo esc_html( tb_t( 'Elegancia en cada detalle: collares, aretes, pulseras y más.', 'Elegance in every detail: necklaces, earrings, bracelets & more.' ) ); ?></p>
-                    <a href="<?php echo esc_url( $shop_url ); ?>" class="blossom-btn blossom-btn--primary">
-                        <?php echo esc_html( tb_t( 'Explorar tu pieza perfecta', 'Find your perfect piece' ) ); ?> &rarr;
+                    <a href="<?php echo esc_url( $cat_jewelry ); ?>" class="category-card__media">
+                        <img src="<?php echo esc_url( $img_base . 'cat-jewelry.jpg' ); ?>" alt="<?php echo esc_attr( tb_t( 'Joyería y Accesorios', 'Jewelry & Accessories' ) ); ?>" loading="lazy">
                     </a>
+                    <div class="category-card__body">
+                        <h3><?php echo esc_html( tb_t( 'Joyería y Accesorios', 'Jewelry & Accessories' ) ); ?></h3>
+                        <p><?php echo esc_html( tb_t( 'Elegancia en cada detalle: collares, aretes, pulseras y más.', 'Elegance in every detail: necklaces, earrings, bracelets & more.' ) ); ?></p>
+                        <a href="<?php echo esc_url( $cat_jewelry ); ?>" class="blossom-btn blossom-btn--primary">
+                            <?php echo esc_html( tb_t( 'Explorar tu pieza perfecta', 'Find your perfect piece' ) ); ?> &rarr;
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -82,9 +101,27 @@ $shop_url = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : '#
                     <p class="section-desc"><?php echo esc_html( tb_t( 'Lo más nuevo en Tienda Blossom', 'Newest arrivals at Tienda Blossom' ) ); ?></p>
                 </div>
                 <?php echo do_shortcode( '[products limit="8" columns="4" orderby="date" order="DESC"]' ); ?>
+                <div class="section-cta">
+                    <a href="<?php echo esc_url( $shop_url ); ?>" class="blossom-btn blossom-btn--primary">
+                        <?php echo esc_html( tb_t( 'Ver toda la tienda', 'View Full Store' ) ); ?> &rarr;
+                    </a>
+                </div>
             </div>
         </section>
     <?php endif; ?>
+
+    <section class="blossom-story-band">
+        <div class="container story-inner">
+            <span class="story-kicker"><?php echo esc_html( tb_t( 'TIENDA BLOSSOM', 'TIENDA BLOSSOM' ) ); ?></span>
+            <h2><?php echo esc_html( tb_t( 'Elegancia en cada detalle', 'Elegance in every detail' ) ); ?></h2>
+            <p>
+                <?php echo esc_html( tb_t( 'Cada pieza de nuestra boutique es seleccionada pensando en tu estilo: desde joyería dorada y moda femenina hasta fragancias y velas inolvidables.', 'Every piece in our boutique is hand-picked for your style—from gold-tone jewelry and women’s fashion to unforgettable fragrances and scented candles.' ) ); ?>
+            </p>
+            <a href="https://www.tiktok.com/@ariascarolina559" target="_blank" rel="noopener noreferrer" class="blossom-btn">
+                <?php echo esc_html( tb_t( 'Síguenos en TikTok', 'Follow us on TikTok' ) ); ?> &rarr;
+            </a>
+        </div>
+    </section>
 </main>
 
 <?php get_footer(); ?>
