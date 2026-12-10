@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/seo.php';
+
 /**
  * Determine active language ('es' or 'en') via ?lang= query param or cookie.
  */
@@ -83,7 +86,7 @@ function tiendablossom_setup() {
 add_action( 'after_setup_theme', 'tiendablossom_setup' );
 
 function tiendablossom_scripts() {
-    $ver = wp_get_theme()->get( 'Version' ) ?: '1.2.0';
+    $ver = wp_get_theme()->get( 'Version' ) ?: '2.0.0';
 
     wp_enqueue_style(
         'tiendablossom-fonts',
@@ -126,7 +129,7 @@ function tiendablossom_cart_count_fragment( $fragments ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'tiendablossom_cart_count_fragment' );
 
 /**
- * Display category filter pills above the WooCommerce shop loop.
+ * Display crawlable category filter pills above the WooCommerce shop loop.
  */
 function tiendablossom_shop_category_pills() {
     if ( ! class_exists( 'WooCommerce' ) ) {
@@ -142,9 +145,9 @@ function tiendablossom_shop_category_pills() {
         return;
     }
 
-    $shop_url       = wc_get_page_permalink( 'shop' );
-    $current_term   = is_product_category() ? get_queried_object() : null;
-    $current_slug   = $current_term ? $current_term->slug : '';
+    $shop_url     = wc_get_page_permalink( 'shop' );
+    $current_term = is_product_category() ? get_queried_object() : null;
+    $current_slug = $current_term ? $current_term->slug : '';
     ?>
     <div class="blossom-cat-pills" aria-label="<?php echo esc_attr( tb_t( 'Filtrar por categoría', 'Filter by category' ) ); ?>">
         <a href="<?php echo esc_url( $shop_url ); ?>" class="cat-pill <?php echo '' === $current_slug ? 'is-active' : ''; ?>">
@@ -161,41 +164,93 @@ function tiendablossom_shop_category_pills() {
 add_action( 'woocommerce_before_shop_loop', 'tiendablossom_shop_category_pills', 15 );
 
 /**
- * Provide cohesive boutique fallback imagery for products without an uploaded photo yet.
+ * Return the primary fallback boutique image URL based on product category.
  */
 function tiendablossom_fallback_product_image_url( $product ) {
+    $gallery = tiendablossom_fallback_product_gallery_urls( $product );
+    return $gallery[0];
+}
+
+/**
+ * Return a curated 3-angle boutique gallery per category when a product has no uploaded photos yet.
+ */
+function tiendablossom_fallback_product_gallery_urls( $product ) {
     $base = get_template_directory_uri() . '/assets/images/';
-    if ( ! $product ) {
-        return $base . 'cat-jewelry.jpg';
-    }
-    $cats = wp_get_post_terms( $product->get_id(), 'product_cat', array( 'fields' => 'slugs' ) );
-    if ( ! is_wp_error( $cats ) && ! empty( $cats ) ) {
-        foreach ( $cats as $slug ) {
-            if ( strpos( $slug, 'fragancia' ) !== false || strpos( $slug, 'corporal' ) !== false || strpos( $slug, 'perfume' ) !== false ) {
-                return $base . 'cat-fragrance.jpg';
-            }
-            if ( strpos( $slug, 'viste' ) !== false || strpos( $slug, 'moda' ) !== false || strpos( $slug, 'ropa' ) !== false || strpos( $slug, 'fashion' ) !== false ) {
-                return $base . 'cat-fashion.jpg';
-            }
-            if ( strpos( $slug, 'joyeria' ) !== false || strpos( $slug, 'accesorio' ) !== false || strpos( $slug, 'jewelry' ) !== false ) {
-                return $base . 'cat-jewelry.jpg';
+    if ( $product ) {
+        $cats = wp_get_post_terms( $product->get_id(), 'product_cat', array( 'fields' => 'slugs' ) );
+        if ( ! is_wp_error( $cats ) && ! empty( $cats ) ) {
+            foreach ( $cats as $slug ) {
+                if ( strpos( $slug, 'fragancia' ) !== false || strpos( $slug, 'corporal' ) !== false || strpos( $slug, 'perfume' ) !== false ) {
+                    return array(
+                        $base . 'prod-fragrance-detail.jpg',
+                        $base . 'cat-fragrance.jpg',
+                        $base . 'hero-banner.jpg',
+                    );
+                }
+                if ( strpos( $slug, 'viste' ) !== false || strpos( $slug, 'moda' ) !== false || strpos( $slug, 'ropa' ) !== false || strpos( $slug, 'fashion' ) !== false ) {
+                    return array(
+                        $base . 'prod-fashion-detail.jpg',
+                        $base . 'cat-fashion.jpg',
+                        $base . 'hero-banner.jpg',
+                    );
+                }
+                if ( strpos( $slug, 'joyeria' ) !== false || strpos( $slug, 'accesorio' ) !== false || strpos( $slug, 'jewelry' ) !== false ) {
+                    return array(
+                        $base . 'prod-jewelry-detail.jpg',
+                        $base . 'cat-jewelry.jpg',
+                        $base . 'hero-banner.jpg',
+                    );
+                }
             }
         }
     }
-    return $base . 'cat-jewelry.jpg';
+    return array(
+        $base . 'prod-jewelry-detail.jpg',
+        $base . 'cat-jewelry.jpg',
+        $base . 'hero-banner.jpg',
+    );
+}
+
+/**
+ * Return real WooCommerce uploaded product + gallery URLs, or fall back to curated multi-angle boutique shots.
+ */
+function tiendablossom_get_product_gallery_urls( $product ) {
+    $urls = array();
+    if ( $product ) {
+        $main_id = $product->get_image_id();
+        if ( $main_id ) {
+            $main_url = wp_get_attachment_image_url( $main_id, 'large' );
+            if ( $main_url ) {
+                $urls[] = $main_url;
+            }
+        }
+        $gallery_ids = $product->get_gallery_image_ids();
+        if ( ! empty( $gallery_ids ) ) {
+            foreach ( $gallery_ids as $gid ) {
+                $gurl = wp_get_attachment_image_url( $gid, 'large' );
+                if ( $gurl && ! in_array( $gurl, $urls, true ) ) {
+                    $urls[] = $gurl;
+                }
+            }
+        }
+    }
+    if ( empty( $urls ) ) {
+        return tiendablossom_fallback_product_gallery_urls( $product );
+    }
+    return $urls;
 }
 
 function tiendablossom_product_image_fallback( $image, $product, $size, $attr, $placeholder ) {
     if ( $product && ! $product->get_image_id() ) {
         $src = tiendablossom_fallback_product_image_url( $product );
         $alt = esc_attr( $product->get_name() );
-        return '<img src="' . esc_url( $src ) . '" alt="' . $alt . '" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail blossom-fallback-img" loading="lazy" />';
+        return '<img src="' . esc_url( $src ) . '" alt="' . $alt . '" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail blossom-fallback-img" loading="lazy" decoding="async" />';
     }
     return $image;
 }
 add_filter( 'woocommerce_product_get_image', 'tiendablossom_product_image_fallback', 10, 5 );
 
 function tiendablossom_placeholder_img_src( $src ) {
-    return get_template_directory_uri() . '/assets/images/cat-jewelry.jpg';
+    return get_template_directory_uri() . '/assets/images/prod-jewelry-detail.jpg';
 }
 add_filter( 'woocommerce_placeholder_img_src', 'tiendablossom_placeholder_img_src' );

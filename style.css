@@ -4,8 +4,8 @@ Theme URI: https://github.com/Gullraiz/tiendablossom-theme
 GitHub Theme URI: https://github.com/Gullraiz/tiendablossom-theme
 Primary Branch: main
 Author: Gullraiz
-Description: Custom WordPress & WooCommerce boutique theme for Tienda Blossom (Perfumes, Body Care, Clothing, Jewelry & Accessories).
-Version: 1.2.0
+Description: Custom WordPress & WooCommerce boutique theme for Tienda Blossom (Perfumes, Body Care, Clothing, Jewelry & Accessories). SEO-optimized, bilingual, 100% Customizer editable.
+Version: 2.0.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -740,5 +740,580 @@ img {
 
   .cart-label {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   v2.0.0 — Announcement Bar, Scroll Reveal, Luxury PDP, Lightbox & Glensite Credit
+   ========================================================================== */
+
+.announcement-bar {
+  background: var(--blossom-accent);
+  color: var(--blossom-white);
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 0;
+}
+
+/* Scroll Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Luxury Single Product Page (PDP) */
+.pdp-page {
+  padding: 2rem 0 4.5rem;
+}
+
+.pdp-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--blossom-muted);
+  margin-bottom: 1.75rem;
+}
+
+.pdp-breadcrumbs a {
+  color: var(--blossom-muted);
+}
+
+.pdp-breadcrumbs a:hover {
+  color: var(--blossom-accent);
+}
+
+.pdp-breadcrumbs .current {
+  color: var(--blossom-text);
+  font-weight: 500;
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Sticky Multi-Image Gallery */
+.pdp-gallery {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.pdp-main-stage {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--blossom-cream);
+  border: 1px solid var(--blossom-blush);
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 12px 32px rgba(43, 33, 33, 0.08);
+  cursor: zoom-in;
+}
+
+.pdp-main-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.pdp-main-stage:hover img {
+  transform: scale(1.04);
+}
+
+.pdp-main-stage img.is-switching {
+  opacity: 0.25;
+}
+
+.pdp-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  padding: 0.35rem 0.9rem;
+  border-radius: 2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pdp-badge--sale {
+  background: var(--blossom-accent);
+  color: var(--blossom-white);
+}
+
+.pdp-zoom-hint {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--blossom-blush);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blossom-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.pdp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 92px));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pdp-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--blossom-cream);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.pdp-thumb.is-active {
+  border-color: var(--blossom-accent);
+}
+
+/* Buy Box */
+.pdp-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15rem;
+  color: var(--blossom-accent);
+  margin-bottom: 0.5rem;
+}
+
+.pdp-title {
+  font-family: var(--font-hero);
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  line-height: 1.18;
+  color: var(--blossom-text);
+  margin: 0 0 1rem;
+}
+
+.pdp-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pdp-price {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--blossom-accent);
+}
+
+.pdp-price del {
+  color: var(--blossom-muted);
+  font-weight: 400;
+  font-size: 1.1rem;
+  margin-right: 0.4rem;
+}
+
+.pdp-price ins {
+  text-decoration: none;
+}
+
+.pdp-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2rem;
+}
+
+.pdp-stock .stock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.pdp-stock--in {
+  background: #EDF7EE;
+  color: #1E6B33;
+}
+
+.pdp-stock--in .stock-dot {
+  background: #239644;
+}
+
+.pdp-stock--low {
+  background: #FFF3E0;
+  color: #B45309;
+}
+
+.pdp-stock--low .stock-dot {
+  background: #D97706;
+}
+
+.pdp-stock--out {
+  background: #FDECEC;
+  color: #B91C1C;
+}
+
+.pdp-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+
+.pdp-short-desc {
+  color: var(--blossom-muted);
+  font-size: 0.98rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--blossom-blush);
+  padding-bottom: 1.25rem;
+}
+
+/* Buy Form & Quantity Stepper */
+.pdp-buy-form form.cart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+.pdp-buy-form .variations {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.pdp-buy-form .variations select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--blossom-border);
+  border-radius: 0.75rem;
+  background: var(--blossom-white);
+  font-family: var(--font-body);
+}
+
+.pdp-buy-form .quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--blossom-border);
+  border-radius: 2.5rem;
+  overflow: hidden;
+  background: var(--blossom-white);
+}
+
+.pdp-buy-form .quantity input.qty {
+  width: 44px;
+  border: none;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  -moz-appearance: textfield;
+}
+
+.pdp-buy-form .quantity input.qty::-webkit-outer-spin-button,
+.pdp-buy-form .quantity input.qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-step {
+  width: 38px;
+  height: 46px;
+  border: none;
+  background: transparent;
+  color: var(--blossom-text);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.qty-step:hover {
+  background: var(--blossom-blush-soft);
+  color: var(--blossom-accent);
+}
+
+.pdp-buy-form .single_add_to_cart_button {
+  flex: 1;
+  min-width: 210px;
+  min-height: 48px;
+  border-radius: 2.5rem !important;
+  font-size: 1rem !important;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px rgba(163, 64, 64, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.pdp-buy-form .single_add_to_cart_button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(163, 64, 64, 0.3);
+}
+
+/* Conversion Trust Stack */
+.pdp-trust-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  background: var(--blossom-blush-soft);
+  border: 1px solid var(--blossom-blush);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.pdp-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pdp-trust-icon {
+  font-size: 1.15rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--blossom-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pdp-trust-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--blossom-text);
+}
+
+.pdp-trust-item span {
+  font-size: 0.8rem;
+  color: var(--blossom-muted);
+}
+
+.pdp-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.83rem;
+  color: var(--blossom-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Smooth Accordions */
+.pdp-accordions {
+  border-top: 1px solid var(--blossom-blush);
+}
+
+.pdp-accordion {
+  border-bottom: 1px solid var(--blossom-blush);
+}
+
+.pdp-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--blossom-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pdp-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdp-accordion summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--blossom-accent);
+  transition: transform 0.2s ease;
+}
+
+.pdp-accordion[open] summary::after {
+  content: '−';
+}
+
+.pdp-accordion-body {
+  padding: 0 0 1.25rem;
+  color: var(--blossom-muted);
+  font-size: 0.93rem;
+}
+
+.pdp-related {
+  margin-top: 4.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--blossom-blush);
+}
+
+/* Fullscreen Lightbox */
+.pdp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 12, 12, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.pdp-lightbox[hidden] {
+  display: none;
+}
+
+.pdp-lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 1rem;
+  object-fit: contain;
+}
+
+.pdp-lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Sticky Mobile Add-to-Cart Bar */
+.pdp-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  background: rgba(255, 253, 251, 0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--blossom-blush);
+  box-shadow: 0 -8px 24px rgba(43, 33, 33, 0.1);
+  padding: 0.75rem 1.25rem;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transform: translateY(105%);
+  transition: transform 0.25s ease;
+}
+
+.pdp-sticky-bar.is-visible {
+  transform: translateY(0);
+}
+
+.pdp-sticky-info {
+  min-width: 0;
+}
+
+.pdp-sticky-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdp-sticky-price {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--blossom-accent);
+}
+
+.pdp-sticky-cta {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+/* Footer Credit & WhatsApp FAB */
+.footer-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.84rem;
+  color: var(--blossom-blush);
+  letter-spacing: 0.02em;
+}
+
+.whatsapp-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 850;
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 2.5rem;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pdp-gallery {
+    position: static;
+  }
+
+  .pdp-sticky-bar {
+    display: flex;
   }
 }

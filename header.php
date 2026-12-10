@@ -9,10 +9,22 @@
 <?php wp_body_open(); ?>
 
 <?php
-$current_lang = tiendablossom_get_lang();
-$shop_url     = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/#categorias' );
-$cart_count   = ( class_exists( 'WooCommerce' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
+$current_lang      = tiendablossom_get_lang();
+$shop_url          = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/#categorias' );
+$cart_count        = ( class_exists( 'WooCommerce' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
+$show_announcement = get_theme_mod( 'tb_announcement_show', true );
+$announcement_txt  = tb_mod_lang(
+    'tb_announcement',
+    'Envío gratis en pedidos mayores a $75 · Pago 100% seguro con Stripe',
+    'Free shipping on orders over $75 · 100% secure Stripe checkout'
+);
 ?>
+
+<?php if ( $show_announcement && $announcement_txt ) : ?>
+    <div class="announcement-bar">
+        <div class="container"><?php echo esc_html( $announcement_txt ); ?></div>
+    </div>
+<?php endif; ?>
 
 <header class="site-header">
     <div class="container header-inner">
