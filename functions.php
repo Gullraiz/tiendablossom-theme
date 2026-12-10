@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/checkout-cro.php';
 
 /**
  * Determine active language ('es' or 'en') via ?lang= query param or cookie.

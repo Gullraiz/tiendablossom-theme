@@ -15,13 +15,10 @@
       dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
     };
 
+    const stopAuto = () => { if (timer) clearInterval(timer); };
     const startAuto = () => {
       stopAuto();
-      timer = setInterval(() => goTo(current + 1), 6500);
-    };
-
-    const stopAuto = () => {
-      if (timer) clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 6000);
     };
 
     if (prevBtn) prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
@@ -44,13 +41,14 @@
     startAuto();
   }
 
-  /* 2. Mobile Navigation Drawer */
+  /* 2. Mobile Navigation Drawer + Submenu Accordions */
   const toggleBtn = document.querySelector('.mobile-menu-toggle');
   const mobileDrawer = document.querySelector('.mobile-nav-drawer');
 
   if (toggleBtn && mobileDrawer) {
     const setMenuOpen = (isOpen) => {
       toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggleBtn.classList.toggle('is-open', isOpen);
       mobileDrawer.classList.toggle('is-open', isOpen);
       document.body.classList.toggle('mobile-menu-open', isOpen);
     };
@@ -59,8 +57,24 @@
       setMenuOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
     });
 
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuOpen(false));
+    // Add +/- toggle buttons for any submenu items on mobile
+    mobileDrawer.querySelectorAll('.menu-item-has-children').forEach((item) => {
+      const sub = item.querySelector(':scope > .sub-menu');
+      if (!sub) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mobile-sub-toggle';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = '+';
+      item.insertBefore(btn, sub);
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        btn.textContent = expanded ? '+' : '−';
+        item.classList.toggle('sub-open', !expanded);
+      });
     });
 
     document.addEventListener('keydown', (e) => {
@@ -68,7 +82,59 @@
     });
   }
 
-  /* 3. Smooth Scroll-Reveal Animations */
+  /* 3. Slide-Out Quick Bag Drawer */
+  const cartDrawer = document.getElementById('tb-cart-drawer');
+  const cartBackdrop = document.getElementById('tb-cart-backdrop');
+
+  const openCartDrawer = () => {
+    if (!cartDrawer || !cartBackdrop) return;
+    cartBackdrop.hidden = false;
+    cartDrawer.classList.add('is-open');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeCartDrawer = () => {
+    if (!cartDrawer || !cartBackdrop) return;
+    cartBackdrop.hidden = true;
+    cartDrawer.classList.remove('is-open');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  if (cartDrawer && cartBackdrop) {
+    document.querySelectorAll('[data-open-cart]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCartDrawer();
+      });
+    });
+
+    document.querySelectorAll('[data-close-cart]').forEach((el) => {
+      el.addEventListener('click', closeCartDrawer);
+    });
+    cartBackdrop.addEventListener('click', closeCartDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cartDrawer.classList.contains('is-open')) {
+        closeCartDrawer();
+      }
+    });
+
+    // Automatically slide open the Bag Drawer whenever WooCommerce adds a product via AJAX
+    if (window.jQuery) {
+      window.jQuery(document.body).on('added_to_cart', function () {
+        openCartDrawer();
+      });
+    }
+  }
+
+  /* 4. Staggered Scroll-Reveal Animations for Sections & Product Cards */
+  document.querySelectorAll('.woocommerce ul.products li.product').forEach((card, idx) => {
+    card.setAttribute('data-reveal', '');
+    card.style.transitionDelay = (idx % 4) * 75 + 'ms';
+  });
+
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -80,14 +146,14 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-revealed'));
   }
 
-  /* 4. Single Product Page Interactive Gallery & Lightbox */
+  /* 5. Single Product Page Interactive Gallery & Lightbox */
   const mainImg = document.getElementById('pdp-main-image');
   const thumbs = document.querySelectorAll('.pdp-thumb');
   const lightbox = document.getElementById('pdp-lightbox');
@@ -137,7 +203,7 @@
     });
   }
 
-  /* 5. Quantity Stepper Buttons (- / +) on Product Page */
+  /* 6. Quantity Stepper Buttons (- / +) on Product Page */
   document.querySelectorAll('.pdp-buy-form .quantity').forEach((qtyWrap) => {
     const input = qtyWrap.querySelector('input.qty');
     if (!input || qtyWrap.querySelector('.qty-step')) return;
@@ -170,7 +236,7 @@
     plus.addEventListener('click', () => stepVal(1));
   });
 
-  /* 6. Sticky Mobile Add-to-Cart Bar */
+  /* 7. Sticky Mobile Add-to-Cart Bar */
   const buyForm = document.getElementById('pdp-buy-form');
   const stickyBar = document.getElementById('pdp-sticky-bar');
   if (buyForm && stickyBar && 'IntersectionObserver' in window) {
