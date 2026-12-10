@@ -161,7 +161,6 @@ function tiendablossom_shop_category_pills() {
     </div>
     <?php
 }
-add_action( 'woocommerce_before_shop_loop', 'tiendablossom_shop_category_pills', 15 );
 
 /**
  * Return the primary fallback boutique image URL based on product category.

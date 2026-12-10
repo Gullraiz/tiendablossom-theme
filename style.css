@@ -5,7 +5,7 @@ GitHub Theme URI: https://github.com/Gullraiz/tiendablossom-theme
 Primary Branch: main
 Author: Gullraiz
 Description: Custom WordPress & WooCommerce boutique theme for Tienda Blossom (Perfumes, Body Care, Clothing, Jewelry & Accessories). SEO-optimized, bilingual, 100% Customizer editable.
-Version: 2.0.0
+Version: 2.0.1
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -1316,4 +1316,59 @@ img {
   .pdp-sticky-bar {
     display: flex;
   }
+}
+
+
+/* Shop Archive Toolbar & Empty State */
+.shop-breadcrumbs {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--blossom-blush);
+}
+
+.shop-toolbar .woocommerce-result-count,
+.shop-toolbar .woocommerce-ordering {
+  margin: 0;
+  float: none;
+}
+
+.shop-toolbar .woocommerce-ordering select {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--blossom-border);
+  border-radius: 2rem;
+  background: var(--blossom-white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--blossom-text);
+}
+
+.shop-empty-state {
+  text-align: center;
+  background: var(--blossom-blush-soft);
+  border: 1px solid var(--blossom-blush);
+  border-radius: 1.25rem;
+  padding: 3rem 1.5rem;
+  max-width: 620px;
+  margin: 2rem auto;
+}
+
+.shop-empty-state h2 {
+  font-family: var(--font-hero);
+  color: var(--blossom-accent);
+  margin: 0 0 0.75rem;
+}
+
+.shop-empty-state p {
+  color: var(--blossom-muted);
+  margin: 0 0 1.5rem;
 }
