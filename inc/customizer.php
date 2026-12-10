@@ -236,13 +236,14 @@ function tiendablossom_customize_register( $wp_customize ) {
 
     $contact_fields = array(
         'tb_contact_email'    => array( 'Support Email', 'hola@tiendablossom.com', 'email' ),
-        'tb_contact_whatsapp' => array( 'WhatsApp Number (digits with country code, e.g. 15551234567)', '', 'text' ),
+        'tb_contact_whatsapp' => array( 'WhatsApp Number (digits with country code, e.g. 50432881558)', '50432881558', 'text' ),
         'tb_social_tiktok'    => array( 'TikTok URL', 'https://www.tiktok.com/@ariascarolina559', 'url' ),
+        'tb_social_facebook'  => array( 'Facebook URL', 'https://www.facebook.com/share/14ZfaoixTV3/', 'url' ),
         'tb_social_instagram' => array( 'Instagram URL (optional)', '', 'url' ),
-        'tb_story_title_es'   => array( 'Story Band Title (ES)', 'Elegancia en cada detalle', 'text' ),
-        'tb_story_title_en'   => array( 'Story Band Title (EN)', 'Elegance in every detail', 'text' ),
-        'tb_story_body_es'    => array( 'Story Band Text (ES)', 'Cada pieza de nuestra boutique es seleccionada pensando en tu estilo: desde joyería dorada y moda femenina hasta fragancias y velas inolvidables.', 'textarea' ),
-        'tb_story_body_en'    => array( 'Story Band Text (EN)', 'Every piece in our boutique is hand-picked for your style—from gold-tone jewelry and women’s fashion to unforgettable fragrances and scented candles.', 'textarea' ),
+        'tb_story_title_es'   => array( 'Story Band Title (ES)', 'Tienda Blossom 🌸 — En Tendencia', 'text' ),
+        'tb_story_title_en'   => array( 'Story Band Title (EN)', 'Tienda Blossom 🌸 — Trending Boutique', 'text' ),
+        'tb_story_body_es'    => array( 'Story Band Text (ES)', 'Un lugar para encontrar ropa, joyería, fragancias y accesorios en tendencia. Más de 4,200 seguidoras y 61K+ likes en TikTok nos respaldan.', 'textarea' ),
+        'tb_story_body_en'    => array( 'Story Band Text (EN)', 'Your boutique for trending fashion, jewelry, fragrances, and accessories. Loved by 4,200+ followers and 61K+ likes on TikTok.', 'textarea' ),
     );
     foreach ( $contact_fields as $id => $cfg ) {
         $wp_customize->add_setting( $id, array(

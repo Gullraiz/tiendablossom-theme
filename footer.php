@@ -1,7 +1,8 @@
 <?php
 $tiktok_url = tb_mod( 'tb_social_tiktok', 'https://www.tiktok.com/@ariascarolina559' );
+$fb_url     = tb_mod( 'tb_social_facebook', 'https://www.facebook.com/share/14ZfaoixTV3/' );
 $insta_url  = tb_mod( 'tb_social_instagram', '' );
-$whatsapp   = preg_replace( '/[^0-9]/', '', tb_mod( 'tb_contact_whatsapp', '' ) );
+$whatsapp   = preg_replace( '/[^0-9]/', '', tb_mod( 'tb_contact_whatsapp', '50432881558' ) );
 $email      = tb_mod( 'tb_contact_email', 'hola@tiendablossom.com' );
 ?>
 
@@ -28,7 +29,10 @@ $email      = tb_mod( 'tb_contact_email', 'hola@tiendablossom.com' );
                 <h4><?php echo esc_html( tb_t( 'Conecta con Nosotros', 'Connect With Us' ) ); ?></h4>
                 <ul class="footer-links">
                     <?php if ( $tiktok_url ) : ?>
-                        <li><a href="<?php echo esc_url( $tiktok_url ); ?>" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                        <li><a href="<?php echo esc_url( $tiktok_url ); ?>" target="_blank" rel="noopener noreferrer">TikTok (@ariascarolina559)</a></li>
+                    <?php endif; ?>
+                    <?php if ( $fb_url ) : ?>
+                        <li><a href="<?php echo esc_url( $fb_url ); ?>" target="_blank" rel="noopener noreferrer">Facebook</a></li>
                     <?php endif; ?>
                     <?php if ( $insta_url ) : ?>
                         <li><a href="<?php echo esc_url( $insta_url ); ?>" target="_blank" rel="noopener noreferrer">Instagram</a></li>
